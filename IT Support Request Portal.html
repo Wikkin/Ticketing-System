@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IT Support Request Portal</title>
+<meta name="claude:search" content="A request portal where staff report IT problems such as computer, network, printer, email or account issues. Requests are sent straight to the IT help desk.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f2f5f7;--ink:#1b2a33;--mute:#62747f;--accent:#0f766e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141c21;--ink:#e6edf1;--mute:#97a8b2;--accent:#4fc3b5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141c21;--ink:#e6edf1;--mute:#97a8b2;--accent:#4fc3b5;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;margin:0;font-weight:700;letter-spacing:-.01em}
+p{color:var(--mute);margin:4px 0 18px}
+a{color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>IT Support</h1>
+  <p>Report a problem and the IT team will take it from here.</p>
+  <div id="form" title="IT request form"><a href="https://claude.ai/artifact/AGi6Hseqkusrau8xGtbUPz#portal">Open the request form</a></div>
+</div>
+<script type="module">
+try{
+  const embed = await claude.use("embed");
+  await embed?.render?.(document.getElementById("form"), {server:"Artifacts", tool:"render_artifact", input:{slug:"https://claude.ai/artifact/AGi6Hseqkusrau8xGtbUPz", input:{view:"portal"}}});
+}catch(e){}
+</script>
+</body>
+</html>

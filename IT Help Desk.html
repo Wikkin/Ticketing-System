@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IT Help Desk</title>
+<meta name="claude:search" content="An IT help desk with two connected screens. The request portal lets staff report a computer, network, printer, email or account problem. The help desk screen receives every request live, lets IT staff change status, filter, search, and import or export tickets with Excel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f2f5f7;--card:#fff;--ink:#1b2a33;--mute:#62747f;--line:#dde4e9;--accent:#0f766e;--accent-ink:#fff;--accent-soft:#d9f0ec;
+--open:#2563a8;--open-bg:#e1ecf8;--prog:#a15c07;--prog-bg:#fbeacc;--done:#2f7a3d;--done-bg:#dff1e2;
+--hi:#b4322a;--hi-bg:#fbe1de;--med:#a15c07;--med-bg:#fbeacc;--low:#4d6270;--low-bg:#e6ecf0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141c21;--card:#1d272e;--ink:#e6edf1;--mute:#97a8b2;--line:#2f3d46;--accent:#4fc3b5;--accent-ink:#0b1f1c;--accent-soft:#1f3b38;
+--open:#8ab8ef;--open-bg:#1d3047;--prog:#f0be6a;--prog-bg:#3d2f14;--done:#8fd49c;--done-bg:#1d3a24;--hi:#f2958d;--hi-bg:#432120;--med:#f0be6a;--med-bg:#3d2f14;--low:#a9bac4;--low-bg:#2a363e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141c21;--card:#1d272e;--ink:#e6edf1;--mute:#97a8b2;--line:#2f3d46;--accent:#4fc3b5;--accent-ink:#0b1f1c;--accent-soft:#1f3b38;
+--open:#8ab8ef;--open-bg:#1d3047;--prog:#f0be6a;--prog-bg:#3d2f14;--done:#8fd49c;--done-bg:#1d3a24;--hi:#f2958d;--hi-bg:#432120;--med:#f0be6a;--med-bg:#3d2f14;--low:#a9bac4;--low-bg:#2a363e;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:1.7rem;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:2px 0 0;font-size:.95rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--card);padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.small{padding:5px 10px;font-size:.88rem;font-weight:500}
+.btn.danger{color:var(--hi)}
+.btn.danger.sure{background:var(--hi);color:#fff;border-color:var(--hi)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:20px;width:fit-content}
+.nav button{border:0;background:none;padding:8px 16px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--mute)}
+.nav button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:500}
+.tab b{margin-left:6px;color:var(--mute);font-weight:600}
+.tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:16px}
+.list{display:grid;gap:10px}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tid{color:var(--mute);font-weight:600;font-size:.9rem}
+.ttl{font-weight:600;font-size:1.05rem;flex:1;min-width:140px;overflow-wrap:anywhere}
+.pill{border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;white-space:nowrap}
+.p-High{background:var(--hi-bg);color:var(--hi)}.p-Medium{background:var(--med-bg);color:var(--med)}.p-Low{background:var(--low-bg);color:var(--low)}
+.cat{background:var(--accent-soft);color:var(--accent)}
+.desc{margin:0;color:var(--mute);overflow-wrap:anywhere;white-space:pre-wrap}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:.88rem;color:var(--mute)}
+.acts{display:flex;gap:6px;align-items:center}
+.st{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-weight:600;background:var(--card)}
+.s-Open{background:var(--open-bg);color:var(--open)}.s-In\ progress{background:var(--prog-bg);color:var(--prog)}.s-Resolved{background:var(--done-bg);color:var(--done)}
+.empty,.banner{text-align:center;color:var(--mute);padding:32px 16px;background:var(--card);border:1px dashed var(--line);border-radius:12px}
+.banner{padding:12px 16px;margin-bottom:12px;color:var(--ink);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:560px}
+.panel h2{margin:0 0 4px;font-size:1.2rem}
+.panel p.lead{margin:0 0 8px;color:var(--mute)}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+.f{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--hi);margin:10px 0 0;min-height:1.2em}
+.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.done-box{text-align:center;padding:12px 0}
+.big{font-size:1.6rem;font-weight:700;color:var(--accent);margin:6px 0}
+.overlay{position:fixed;inset:0;background:rgba(10,20,25,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.overlay.on{display:flex}
+.modal{background:var(--card);border-radius:14px;padding:20px;width:100%;max-width:480px;max-height:100%;overflow:auto}
+.modal h2{margin:0 0 6px;font-size:1.2rem}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:500;display:none;z-index:30;max-width:90vw}
+.toast.on{display:block}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.overlay.on .modal{animation:pop .15s ease-out}@keyframes pop{from{transform:scale(.97);opacity:.5}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1 id="h1">IT Help Desk</h1><p class="sub" id="sub"></p></div>
+    <div class="btns" id="deskBtns" hidden>
+      <button class="btn" id="importBtn">Import Excel</button>
+      <button class="btn" id="exportBtn">Export Excel</button>
+      <button class="btn primary" id="newBtn">New ticket</button>
+      <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
+    </div>
+  </header>
+  <div class="nav" id="nav" hidden>
+    <button data-v="portal" aria-pressed="false">Request portal</button>
+    <button data-v="desk" aria-pressed="false">Help desk</button>
+  </div>
+
+  <section id="portal" hidden>
+    <div class="panel" id="pForm">
+      <h2>Report a problem</h2>
+      <p class="lead">Tell IT what’s going wrong. Your request goes straight to the help desk.</p>
+      <label for="pN">Your name</label><input class="f" id="pN" maxlength="80">
+      <label for="pT">What’s the problem?</label><input class="f" id="pT" maxlength="120" placeholder="e.g. Laptop won’t connect to Wi-Fi">
+      <div class="row">
+        <div><label for="pC">Category</label><select class="f" id="pC"></select></div>
+        <div><label for="pP">How urgent is it?</label><select class="f" id="pP"><option value="Low">Can wait</option><option value="Medium" selected>Soon</option><option value="High">I can’t work</option></select></div>
+      </div>
+      <label for="pV">Device or location</label><input class="f" id="pV" maxlength="80" placeholder="e.g. Dell laptop, Room 204">
+      <label for="pD">Details</label><textarea class="f" id="pD" rows="4" placeholder="What happened, any error message, what you already tried"></textarea>
+      <p class="err" id="pErr"></p>
+      <div class="foot"><button class="btn primary" id="pSend">Send request</button></div>
+    </div>
+    <div class="panel" id="pDone" hidden>
+      <div class="done-box"><h2>Request sent</h2><p class="lead">IT has received it. Your ticket number is</p><div class="big" id="pId"></div>
+      <p class="lead">Keep this number if you need to follow up.</p><button class="btn" id="pAgain">Report another problem</button></div>
+    </div>
+  </section>
+
+  <section id="desk" hidden>
+    <div class="banner" id="mig" hidden><span id="migTxt"></span><button class="btn small primary" id="migBtn">Move to help desk</button></div>
+    <div class="tabs" id="tabs"></div>
+    <input class="search" id="q" type="search" placeholder="Search by problem, person, device or details" aria-label="Search tickets">
+    <div class="list" id="list"></div>
+  </section>
+</div>
+
+<div class="overlay" id="ov">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">New ticket</h2>
+    <label for="fT">Problem</label><input class="f" id="fT" maxlength="120" placeholder="e.g. Laptop won’t connect to Wi-Fi">
+    <div class="row">
+      <div><label for="fR">Reported by</label><input class="f" id="fR" maxlength="80"></div>
+      <div><label for="fV">Device or location</label><input class="f" id="fV" maxlength="80"></div>
+    </div>
+    <label for="fC">Category</label><select class="f" id="fC"></select>
+    <div class="row">
+      <div><label for="fP">Priority</label><select class="f" id="fP"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+      <div><label for="fS">Status</label><select class="f" id="fS"><option>Open</option><option>In progress</option><option>Resolved</option></select></div>
+    </div>
+    <label for="fD">Details</label><textarea class="f" id="fD" rows="4"></textarea>
+    <p class="err" id="err"></p>
+    <div class="foot"><button class="btn" id="cancel">Cancel</button><button class="btn primary" id="save">Save ticket</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const STATUSES=["Open","In progress","Resolved"], PRIOS=["Low","Medium","High"];
+const CATS=["Hardware","Software","Network / Wi-Fi","Account / Access","Email","Printer","Other"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
+let tickets=[],filter="All",editing=null,db=null,dl=null,staff=false,loaded=false,local=[],forcePortal=false;
+const catOpts=CATS.map(c=>`<option>${c}</option>`).join("");
+$("pC").innerHTML=catOpts;$("fC").innerHTML=catOpts;$("pC").value="Other";$("fC").value="Other";
+const genId=()=>"T-"+Date.now().toString(36).slice(-4).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase();
+const clean=id=>String(id).replace(/[^A-Za-z0-9_-]/g,"");
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),3400)}
+let uid=null;
+async function mine(owner){const snap=await db.doc("inbox/"+owner).get();return snap.exists?(snap.data().items||[]):[]}
+async function save(t){const owner=t.owner||uid;if(!owner)throw new Error("no user");const items=(await mine(owner)).filter(x=>x.id!==t.id);items.push({...t,owner});await db.doc("inbox/"+owner).set({items})}
+async function removeTicket(t){await db.doc("inbox/"+t.owner).set({items:(await mine(t.owner)).filter(x=>x.id!==t.id)})}
+try{local=JSON.parse(localStorage.getItem("ticket-desk-v1")||"[]");if(!Array.isArray(local))local=[]}catch(e){local=[]}
+
+/* routing */
+function route(){
+  const v=staff&&!forcePortal&&location.hash!=="#portal"?"desk":"portal";
+  $("portal").hidden=v!=="portal";$("desk").hidden=v!=="desk";$("deskBtns").hidden=v!=="desk";
+  $("nav").hidden=true;$("h1").textContent=v==="desk"?"IT Help Desk":"IT Support";
+  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+  $("sub").textContent=v==="desk"?"Requests arrive here live from the portal.":"Report a problem and the IT team will take it from here.";
+  if(v==="desk")render();
+}
+$("nav").onclick=e=>{const b=e.target.closest("[data-v]");if(b){location.hash=b.dataset.v==="portal"?"#portal":"#desk";route()}};
+addEventListener("hashchange",route);
+
+/* portal */
+$("pSend").onclick=async()=>{
+  const title=$("pT").value.trim(),name=$("pN").value.trim();
+  if(!name||!title){$("pErr").textContent="Add your name and a short description of the problem.";return}
+  if(!db||!uid){$("pErr").textContent="Requests can’t be sent from this view. Sign in to Claude and open the link again.";return}
+  const now=new Date().toISOString(),t={id:genId(),title,requester:name,device:$("pV").value.trim(),category:$("pC").value,priority:$("pP").value,status:"Open",description:$("pD").value.trim(),created:now,updated:now,source:"Portal",owner:uid};
+  $("pSend").disabled=true;$("pErr").textContent="";
+  try{await save(t);$("pId").textContent=t.id;$("pForm").hidden=true;$("pDone").hidden=false;
+    ["pT","pV","pD"].forEach(i=>$(i).value="")}
+  catch(e){$("pErr").textContent="The request didn’t send. Check your connection, and make sure you have Contributor access."}
+  $("pSend").disabled=false;
+};
+$("pAgain").onclick=()=>{$("pDone").hidden=true;$("pForm").hidden=false;$("pT").focus()};
+
+/* desk */
+function render(){
+  if(!staff)return;
+  const counts={All:tickets.length};STATUSES.forEach(s=>counts[s]=tickets.filter(t=>t.status===s).length);
+  $("tabs").innerHTML=["All",...STATUSES].map(s=>`<button class="tab" data-f="${s}" aria-pressed="${filter===s}">${s}<b>${counts[s]}</b></button>`).join("");
+  $("mig").hidden=!(db&&local.length);$("migTxt").textContent=local.length+" ticket"+(local.length===1?"":"s")+" saved only in this browser.";
+  const q=$("q").value.trim().toLowerCase();
+  const rows=tickets.filter(t=>(filter==="All"||t.status===filter)&&(!q||[t.title,t.requester,t.device,t.category,t.description,t.id].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
+  if(!rows.length){$("list").innerHTML=`<div class="empty">${!loaded?"Loading tickets…":tickets.length?"No tickets match your search or filter.":"No tickets yet. New requests from the portal will appear here."}</div>`;return}
+  $("list").innerHTML=rows.map(t=>`<article class="ticket" data-id="${esc(t.id)}">
+    <div class="top"><span class="tid">${esc(t.id)}</span><span class="ttl">${esc(t.title)}</span><span class="pill cat">${esc(t.category||"Other")}</span><span class="pill p-${t.priority}">${t.priority}</span></div>
+    ${t.description?`<p class="desc">${esc(t.description)}</p>`:""}
+    <div class="meta"><span>${t.requester?"From "+esc(t.requester)+" · ":""}${t.device?esc(t.device)+" · ":""}${t.source==="Portal"?"Via portal · ":""}Updated ${fmt(t.updated)}</span>
+    <span class="acts"><select class="st s-${t.status}" data-act="status" aria-label="Status for ${esc(t.id)}">${STATUSES.map(s=>`<option${s===t.status?" selected":""}>${s}</option>`).join("")}</select>
+    <button class="btn small" data-act="edit">Edit</button><button class="btn small danger" data-act="del">Delete</button></span></div>
+  </article>`).join("");
+}
+function subscribe(){
+  const timer=setTimeout(()=>{if(!loaded)$("list").innerHTML='<div class="empty">Can’t reach the help desk data yet. Check your connection.</div>'},10000);
+  db.collection("inbox").onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;loaded=true;clearTimeout(timer);tickets=s.docs.flatMap(d=>d.data().items||[]);render()},
+    e=>{clearTimeout(timer);$("list").innerHTML='<div class="empty">You don’t have access to the help desk data. Ask the owner for Editor access.</div>'});
+}
+function openModal(t){
+  editing=t?t.id:null;$("mt").textContent=t?"Edit "+t.id:"New ticket";$("err").textContent="";
+  $("fT").value=t?t.title:"";$("fR").value=t?t.requester:"";$("fV").value=t?t.device||"":"";$("fC").value=t?t.category||"Other":"Other";
+  $("fP").value=t?t.priority:"Medium";$("fS").value=t?t.status:"Open";$("fD").value=t?t.description:"";
+  $("ov").classList.add("on");$("fT").focus();
+}
+const closeModal=()=>$("ov").classList.remove("on");
+$("save").onclick=async()=>{
+  const title=$("fT").value.trim();if(!title){$("err").textContent="Add a title so the ticket is easy to find.";$("fT").focus();return}
+  const now=new Date().toISOString(),ex=editing&&tickets.find(t=>t.id===editing);
+  const t={...(ex||{id:genId(),created:now,source:"Desk"}),title,requester:$("fR").value.trim(),device:$("fV").value.trim(),category:$("fC").value,priority:$("fP").value,status:$("fS").value,description:$("fD").value.trim(),updated:now};
+  try{await save(t);toast(ex?"Ticket updated":"Ticket created");closeModal()}catch(e){$("err").textContent="Couldn’t save. Check your access and try again."}
+};
+$("newBtn").onclick=()=>openModal(null);$("cancel").onclick=closeModal;
+$("ov").addEventListener("mousedown",e=>{if(e.target===$("ov"))closeModal()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("q").oninput=render;
+$("tabs").onclick=e=>{const b=e.target.closest("[data-f]");if(b){filter=b.dataset.f;render()}};
+$("list").onclick=async e=>{
+  const b=e.target.closest("[data-act]");if(!b||b.tagName==="SELECT")return;
+  const id=b.closest(".ticket").dataset.id,t=tickets.find(x=>x.id===id);
+  if(b.dataset.act==="edit")openModal(t);
+  if(b.dataset.act==="del"){
+    if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Confirm delete";setTimeout(()=>{if(b.isConnected){b.classList.remove("sure");b.textContent="Delete"}},3000);return}
+    try{await removeTicket(t);toast("Ticket deleted")}catch(err){toast("Couldn’t delete the ticket.")}
+  }
+};
+$("list").onchange=async e=>{
+  if(e.target.dataset.act!=="status")return;
+  const id=e.target.closest(".ticket").dataset.id;
+  try{await save({...tickets.find(x=>x.id===id),status:e.target.value,updated:new Date().toISOString()})}catch(err){toast("Couldn’t change the status.");render()}
+};
+$("migBtn").onclick=async()=>{
+  try{for(const l of local){const id=clean(l.id)||genId();await save({source:"Desk",category:"Other",device:"",...l,id})}
+    localStorage.removeItem("ticket-desk-v1");toast("Moved "+local.length+" tickets");local=[];render()}
+  catch(e){toast("Couldn’t move the tickets. Try again.")}
+};
+
+/* Excel */
+const COLS=["ID","Title","Requester","Category","Device","Priority","Status","Description","Created","Updated"];
+$("exportBtn").onclick=async()=>{
+  if(!tickets.length){toast("Nothing to export yet.");return}
+  if(!dl){toast("Saving files isn’t available in this view. Open the page in a browser.");return}
+  const ws=XLSX.utils.aoa_to_sheet([COLS,...tickets.map(t=>[t.id,t.title,t.requester,t.category||"Other",t.device||"",t.priority,t.status,t.description,t.created,t.updated])]);
+  ws["!cols"]=[10,32,18,16,20,10,12,50,22,22].map(wch=>({wch}));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Tickets");
+  try{await dl.save({filename:"tickets-"+new Date().toISOString().slice(0,10)+".xlsx",data:new Blob([XLSX.write(wb,{bookType:"xlsx",type:"array"})])});toast("Exported "+tickets.length+" tickets")}
+  catch(err){if(!err||err.code!=="declined")toast("Couldn’t save the file. Try again.")}
+};
+$("importBtn").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{
+    const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});
+    const pick=(r,n)=>{const k=Object.keys(r).find(k=>k.trim().toLowerCase()===n.toLowerCase());return k?String(r[k]).trim():""};
+    const norm=(v,l,d)=>l.find(x=>x.toLowerCase()===String(v).toLowerCase())||d;
+    let add=0,upd=0,skip=0;
+    for(const r of rows){
+      const title=pick(r,"Title");if(!title){skip++;continue}
+      const now=new Date().toISOString(),id=clean(pick(r,"ID")),ex=id&&tickets.find(t=>t.id===id);
+      const data={title,requester:pick(r,"Requester"),category:norm(pick(r,"Category"),CATS,"Other"),device:pick(r,"Device"),priority:norm(pick(r,"Priority"),PRIOS,"Medium"),status:norm(pick(r,"Status"),STATUSES,"Open"),description:pick(r,"Description"),updated:now};
+      await save(ex?{...ex,...data}:{id:id||genId(),created:pick(r,"Created")||now,source:"Import",...data});
+      ex?upd++:add++;
+    }
+    toast(add||upd?`Imported: ${add} new, ${upd} updated`+(skip?`, ${skip} skipped (no title)`:""):"No tickets found. Make sure the sheet has a Title column.");
+  }catch(err){toast("That file couldn’t be read or saved. Use an .xlsx or .csv file.")}
+};
+
+/* start */
+route();
+(async()=>{
+  if(typeof claude==="undefined")return;
+  try{db=await claude.use("db")}catch(e){}
+  try{const em=await claude.use("embed");const inp=em&&em.input&&em.input();if(inp&&inp.view==="portal")forcePortal=true}catch(e){}
+  try{const u=await claude.use("user");if(u){staff=!!await u.canEdit();uid=await u.id()}}catch(e){}
+  try{dl=await claude.use("downloads")}catch(e){}
+  route();
+  if(staff&&db&&!forcePortal)subscribe();
+})();
+</script>
+</body>
+</html>
